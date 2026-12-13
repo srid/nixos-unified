@@ -40,7 +40,7 @@ nu.writeNushellApplication {
   };
   runtimeInputs =
     # TODO: better way to check for nix-darwin availability
-    lib.optionals (pkgs.stdenv.isDarwin && lib.hasAttr "nix-darwin" inputs') [
+    lib.optionals (pkgs.stdenv.hostPlatform.isDarwin && lib.hasAttr "nix-darwin" inputs') [
       inputs'.nix-darwin.packages.default # Provides darwin-rebuild
     ] ++ lib.optionals (lib.hasAttr "home-manager" inputs') [
       inputs'.home-manager.packages.default # Provides home-manager
